@@ -11,7 +11,7 @@ ACTIVE (2026-11-29, owner: "do all of them, write to me ONLY after the whole lis
   [ ] 4 Spotlight.app (Mach-O, identical look/functions)   [ ] 5 NotificationCenter.app (Mach-O, widgets via plug-ins)   [ ] 6 retire TopBar
   [ ] 7 battery item (fake battery on the Mac VM: VirtualSMC + SSDT) and in our ControlCenter
   [ ] 8 LaunchServices: framework plug-ins + library records, app-declared points, type declarations, localized names, stable UUIDs outside /System, OSModule/MI/Spotlight seeding steps, FSGetVolumeInfo by index, IOKit Protocol Characteristics
-  [ ] 9 menu bar: inactive images, light/dark threshold, glass capsule   [ ] 10 open layer window creation on the lab VM
+  [x] 9 (2026-11-29) menu bar: inactive images (MIG 30549 ResignActiveAppearanceWhileActive), ink threshold 193/195 + bar shade tables, capsule white alpha 0.133->0.098 (all measured on the Mac VM)   [ ] 10 open layer window creation on the lab VM
   [ ] 11 rebuild the ISO, boot it, one screenshot with every element together -> only then report to the owner
 
 ACTIVE (2026-11-24, owner request): run a real third-party Mac application (CotEditor 7.1.3) on the Mach-O frameworks of a third-party compatibility layer, on pearOS (darwinator + the real dyld), with a host library of our own. Work lives in the PRIVATE repository `hostlib` (never name the third-party layer in a public repo: owner rule, history of research/dyld/pearos-skill/misc was rewritten for it).
