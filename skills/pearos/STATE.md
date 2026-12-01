@@ -8,10 +8,11 @@ ACTIVE: 2026-12-01 afternoon (owner: "rezolva tot"), the open list, each verifie
   [x] 3 diskarbitrationd on again: 5 of 5 boots of the ISO had the Dock with it, nothing waits on it (darwinator b4bef51)
   [x] 4 lsd SIGSEGV: darwinator getattrlistbulk race (38bfc84); no lsd crash in 5 boots
   [x] 5 menu bar: no defect; a program started over ssh gets no activation, started by launchd the bar is its own (seen: "Preview File")
-  [~] 6 Preview PDF: large windows (darwinator OOL > 1 MB) seen working; text missing because the umbrella Frameworks link was a copy (iso 9ff08b1, tested live on the VM); verify on the next ISO
-  [ ] 7 Metal compute/render retest after the IOKit string change
+  [x] 6 Preview PDF shows the page with its text (seen on the ISO)
+  [x] 7 Metal compute and render pass on the ISO after the IOKit string change
   [x] 8 Downloads tile right in 5 of 5 boots (probably the same listing race)
   [ ] 10 Dock SIGILL at 0x7ff81c29681b (start_wqthread) once in 5 boots; after its restart most icons stay empty
+  [~] 11 (owner: continue) apps start from the Dock/Finder: LSOpenCFURLRef (LaunchServices/test/lsopen) was refused: -10664 because darwinator failed EVERY sysctlbyname (fixed f96b86a) and lsd wrote no slice mask / versions (fixed). NEXT: what it waits for after that (RunningBoard: our runningboardd starts no process), then TextEdit of the Mac (copy in the session scratchpad, never in a repo)
   [x] 9 WindowServer CI green again (SkyLight d281383, WindowServer a35d3b3)
 DAY 2026-12-01 DONE: ISO ~/.pear/isotest/da.iso (iso 1fdddb7) booted 3x with the Dock; Preview opens an image from /Applications; hid-stub in the image (titled windows of Mac programs no longer hang). lsd still dies of SIGSEGV at some boots; 1 of 3 boots had the Downloads tile drawn as the trash. OPEN, in order: diskarbitrationd's lost first reply (off by default), PDF white page in Preview, window buttons R/B swapped, Finder thumbnail upside down, menu bar stays Finder's. Darwinator's string fix in IOKit properties touches Metal: Metal compute/render NOT retested. Qdrant not re-indexed.
 DISKARBITRATIOND (2026-12-01): Apple's daemon built (d/darwin/diskarbitrationd) and in the image; fresh boot of ~/.pear/isotest/da.iso: dacheck sees 9 disks, Dock fine. The disks are darwinator's fixed table; real ones (GEOM -> IOMedia, appear/disappear), mount/eject: not done.
