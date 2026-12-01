@@ -4,8 +4,8 @@ FOR THE OWNER (do not act without a yes): public CoreUI repo holds Apple .car fi
 PRIORITY (owner, 2026-12-01): Software Update and Installer come LAST, after a stable system.
 ACTIVE: 2026-12-01 afternoon (owner: "rezolva tot"), the open list, each verified on the ISO VM (several boots for boot defects):
   [x] 1 window buttons: WindowServer converts RGBA/ARGB images (verified on stored pixels; see on screen with the next ISO)
-  [ ] 2 Finder draws an image thumbnail upside down
-  [ ] 3 diskarbitrationd: lsd's first DADiskCopyDescription gets no reply; then enable it
+  [x] 2 Finder thumbnails (apps 8fdcaba; verify on the next ISO)
+  [~] 3 diskarbitrationd: queued messages of a dying port lost their send-once notification (darwinator b4bef51, test portdie; 0 of 12 hangs after a daemon restart). Boot case: ISO with it enabled building, boot it 5 times
   [x] 4 lsd SIGSEGV: darwinator getattrlistbulk race (38bfc84, test tests/c/bulkrace.c); another lsd crash seen at 0x7ff81c2a1a70: check
   [ ] 5 menu bar stays the Finder's while another app is in front
   [ ] 6 Preview: PDF page white
