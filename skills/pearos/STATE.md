@@ -8,7 +8,7 @@ ACTIVE: 2026-12-01 afternoon (owner: "rezolva tot"), the open list, each verifie
   [x] 3 diskarbitrationd on again: 5 of 5 boots of the ISO had the Dock with it, nothing waits on it (darwinator b4bef51)
   [x] 4 lsd SIGSEGV: darwinator getattrlistbulk race (38bfc84); no lsd crash in 5 boots
   [x] 5 menu bar: no defect; a program started over ssh gets no activation, started by launchd the bar is its own (seen: "Preview File")
-  [ ] 6 Preview: PDF page white
+  [~] 6 Preview PDF: pages drawn on the processor; ROOT CAUSE of invisible large windows = darwinator refused OOL data over 1 MB (fixed, tests/c/oolbig.c); verify on the next ISO
   [ ] 7 Metal compute/render retest after the IOKit string change
   [x] 8 Downloads tile right in 5 of 5 boots (probably the same listing race)
   [ ] 10 Dock SIGILL at 0x7ff81c29681b (start_wqthread) once in 5 boots; after its restart most icons stay empty
