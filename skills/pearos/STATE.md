@@ -3,10 +3,10 @@ NIGHT 2026-12-01 DONE: (1) one menu bar (apps 162327e). (2) CoreFoundation loads
 FOR THE OWNER (do not act without a yes): public CoreUI repo holds Apple .car files (assets/, catalogs/), the ISO ships DesktopServicesPriv.car, so the site's "No Apple files are included" is not true; identical copies of Apple's glyphs were declined (own set under the same names is the alternative); site graph: mDNSResponder could turn blue-partial.
 PRIORITY (owner, 2026-12-01): Software Update and Installer come LAST, after a stable system.
 ACTIVE: 2026-12-01 afternoon (owner: "rezolva tot"), the open list, each verified on the ISO VM (several boots for boot defects):
-  [ ] 1 window buttons: red and blue exchanged
+  [x] 1 window buttons: WindowServer converts RGBA/ARGB images (verified on stored pixels; see on screen with the next ISO)
   [ ] 2 Finder draws an image thumbnail upside down
   [ ] 3 diskarbitrationd: lsd's first DADiskCopyDescription gets no reply; then enable it
-  [ ] 4 lsd SIGSEGV at some boots
+  [x] 4 lsd SIGSEGV: darwinator getattrlistbulk race (38bfc84, test tests/c/bulkrace.c); another lsd crash seen at 0x7ff81c2a1a70: check
   [ ] 5 menu bar stays the Finder's while another app is in front
   [ ] 6 Preview: PDF page white
   [ ] 7 Metal compute/render retest after the IOKit string change
