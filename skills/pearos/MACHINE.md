@@ -13,7 +13,7 @@
 - Stack (real Dock/Finder): `d/session/pearos-desktop.sh`, `/root/run26.sh` (= stack26.sh). **Restart WindowServer whenever you restart the Dock**, else old tiles stay. The ssh session dies while the stack scripts run (they `pkill`): start with `nohup`, reconnect after ~10 s.
 - Our apps (`open`): `open -a TextEdit file`, `open Stickies.app` (first start after a deploy sometimes shows no window: start again).
 - Services for the GNUstep path: `/root/startbar.sh` (gdomap, gdnc, TopBar, Open and Save Panel Service).
-- Never touch `/dev/sda` on the laptop (a USB stick may be there).
+- Never touch `/dev/sda` on the laptop (a USB stick may be there) EXCEPT the one flash of the final ISO that the owner ordered on 2026-12-02 (see STATE.md; checks listed there).
 
 ## Mac VM (macOS 26.7.2, reference + build host for Mach-O)
 - OSX-KVM in `~/osx-vm/OSX-KVM` (`boot-macOS-headless.sh` style, ssh forward 2229), `ssh -p 2229 -i ~/fbsd-vm/id_ed25519 -o IdentitiesOnly=yes alex@localhost`. Display 1280x800.
