@@ -9,7 +9,7 @@ A lower layer never depends on a higher one. Put new code in the **lowest layer 
 | **2 core frameworks** | `CoreAudio`, `IOPS`, `CoreWLAN`, `IOBluetooth`, `DoNotDisturb` (planned, 2026-11-18; the Control Center's backends), CoreFoundation, Foundation, CoreGraphics, CoreText, ImageIO, Security, SystemConfiguration, CFNetwork, CoreServices | `CoreFoundation`, `Foundation`, `CoreGraphics`, `CoreText`, `ImageIO`, `Security`, `SystemConfiguration`, `CFNetwork`, `CoreServices`, `IconServices`, `LaunchServices`, `CoreUI`, `SDK` |
 | **3 UI & windowing** | `DisplayServices` (private, brightness; planned, 2026-11-18), the window protocol and server, animation, the toolkit, the launcher | `SkyLight` → `WindowServer`, `QuartzCore`, `Solarium` (Liquid Glass, above QuartzCore, below AppKit), `UIFoundation`, `HIToolbox`, `AppKit`, `open` |
 | **4 daemons & apps** | services and programs on top | `d` (launchd, notifyd, wsbridge, lsd ...), `apps` (Dock, Finder, topbar, loginwindow, Terminal, TextEdit) |
-| tooling | build, tests, docs, research | `iso`, `tests`, `docs`, `research`, `pearos-skill`, `codemap` |
+| tooling | build, tests, docs, research | `iso`, `tests`, `docs`, `research`, `pearos-skill`, `codemap`, `glyphs` (GPL-3.0, data only reaches the image) |
 
 Known edges (who uses whom): `AppKit` → `SkyLight` client + `WindowServer` client lib (`libwsclient`) + `CoreUI`; `WindowServer` → `SkyLight` (headers + handlers); `open` → `AppKit` + stubs; `d/darwin/wsbridge` → `WindowServer` socket; `apps` → `AppKit`/GNUstep path + `SDK`; `iso/build.sh` → every repo (assembles a workspace); `darwinator` → nothing above layer 0.
 

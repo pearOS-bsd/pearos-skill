@@ -43,6 +43,7 @@ daemons (d): launchd, notifyd, wsbridge (Mac client lib <-> WindowServer), lsd (
 | `docs` | user + developer docs |
 | `research` | decompile dumps, notes, probes, lab, legacy workflows |
 | `pearos-skill` | THIS skill |
+| `glyphs` | **GPL-3.0** (owner decision 2026-12-04, like metal2vulkan): our own symbol glyph catalogue `CoreGlyphs.car`, generated from the vector shapes of Mayonnaise (GPL-3.0) + own drawings; the image ships only the generated data (`GLYPHS=own` in `iso/build.sh`), never linked into a BSD repo |
 **Planned libraries for a cache of our own** (each has `upstream/` sources from other projects + PROVENANCE.md; mostly empty of our code): `libsystem libdispatch libobjc libcxx libxpc CoreFoundation Foundation CoreGraphics CoreText ImageIO UIFoundation IconServices CoreServices Security SystemConfiguration CFNetwork HIToolbox PrivateFrameworks swift-runtime thirdparty`
 **Private**: `hostlib` (host library for third-party Mach-O frameworks; never named in public files).
 **Not ours / earlier**: `ploader` (boot loader fork of rEFInd), `clevo_wmi`, `virtio` (virtio_gpu port), `package-repo`, `pkgbuild`, `AppStore-Backend`, `kext`, `misc` (emptied; pointer README).
