@@ -13,7 +13,7 @@
 - Stack (real Dock/Finder): `d/session/pearos-desktop.sh`, `/root/run26.sh` (= stack26.sh). **Restart WindowServer whenever you restart the Dock**, else old tiles stay. The ssh session dies while the stack scripts run (they `pkill`): start with `nohup`, reconnect after ~10 s.
 - Our apps (`open`): `open -a TextEdit file`, `open Stickies.app` (first start after a deploy sometimes shows no window: start again).
 - Services for the GNUstep path: `/root/startbar.sh` (gdomap, gdnc, TopBar, Open and Save Panel Service).
-- Never touch `/dev/sda` on the laptop (a USB stick may be there) EXCEPT the one flash of the final ISO that the owner ordered on 2026-12-02 (see STATE.md; checks listed there).
+- Never touch `/dev/sda` on the laptop (a USB stick may be there), and never write to any storage medium at all: the owner withdrew the flash permission on 2026-12-15 (older text about one allowed flash no longer applies); EXCEPT-clause removed:  (was: the one flash of the final ISO that the owner ordered on 2026-12-02 (see STATE.md; checks listed there).
 
 ## Mac VM (macOS 26.7.2, reference + build host for Mach-O)
 - **UPDATE 2026-12-15: the Mac VM is now the `reims` one** (`reims-ctl start mac`, disks in `~/.local/share/reims-ctl/vms/mac/`, `disk.qcow2` + `opencore.qcow2`); `~/osx-vm/OSX-KVM/mac_hdd_ng.img` and the OSX-KVM boot scripts below no longer exist. Agents boot it with `snapshot=on` overlays so nothing is written to the disks. Shared: use `flock /tmp/macvm.lock`, need `free -g` >= 10 GB available, power it off afterwards.
