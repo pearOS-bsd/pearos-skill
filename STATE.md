@@ -1,0 +1,2 @@
+
+Control Center round 3 (2026-12-15): controlcenter-banner arm64 failure was BOOL encoding (c vs B) in test/banner_test.m, fixed on apps feature/cc-remaining. MediaRemote in reef-src is a 2-symbol stub; static wire evidence (com.apple.mediaremoted.xpc, 126 MRXPC_*_KEY names) in docs CONTROLCENTER-REPLACEMENT.md; message ids and payload encoding still unknown, no mediaremoted written. No Mac VM used (10 GB available). Open: privacy indicator, hosted status items, notification db2 format.
