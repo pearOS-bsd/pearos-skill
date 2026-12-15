@@ -50,3 +50,5 @@ daemons (d): launchd, notifyd, wsbridge (Mac client lib <-> WindowServer), lsd (
 
 ## Other projects we looked at (details in docs/development/EXISTING-PROJECTS.md)
 ravynOS (MIT Cocotron-based frameworks: copied to upstream/), NextBSD / nextbsd-redux (Mach IPC + launchd in the FreeBSD kernel: closest to darwinator), pkgdemon/freebsd-launchd-mach, PureDarwin/XPC, Apple open source (apple-oss-distributions), swift-corelibs, GNUstep (LGPL libs), Cocotron, Darling (GPL: read only), helloSystem, Gershwin.
+
+- `reef-frameworks` (layer 2, with the host library at the edge of layer 3; new 2026-12-15): Reef's own Mach-O frameworks (cutefish-reef, BSD-3, Reion Wong) unchanged under `upstream/reef`, the shims that run them on our libSystem/libobjc/libdispatch (`shim/`), `tools/reef_patch.py`, the AppKit host table for pearOS (`host/`, on libwsclient), the lab scripts (`test/lab/`).  Depends on `libsystem`, `libobjc`, `libdispatch`, `WindowServer` (client), `thirdparty` (ICU).
