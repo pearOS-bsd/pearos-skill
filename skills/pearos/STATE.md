@@ -205,6 +205,10 @@ EARLIER: ControlCenter replacement (started 2026-11-18): `apps/controlcenter-coc
 
 Clock opens Notification Center, Wi-Fi item, AirPlay, Escape, CoreAudio output list and slider: tried on the GPU VM. Open: notification list in the panel (no Mach service for it), Now Playing on pearOS (no MediaRemote), main-panel tiles fill in about 40 s (also with the image binaries), clock sometimes bottom left, controlcenter-banner CI fails on arm64 in test/banner_test.m (BOOL encoding).
 
+## System Integrity Protection (branch sip-milestone-1 of darwinator, docs, pearos-skill; not merged)
+
+Owner wants SIP as on macOS.  M1: `darwinator/rootless/` (mac(9) policy `mac_rootless`, `mkrootless`, `csrutil`, `rootless.conf`), csrctl in darwinator; off by default, not in the image.  Test `rootless/tests/run.sh` only on a throwaway VM (not the ISO build VM).  Design, evidence, limits, next milestones: `docs/development/SIP.md`.
+
 ## Done (highlights)
 - Mac programs run on FreeBSD: `darwinator` (module) + real dyld; real Dock + real IconServices icons draw on WindowServer; real Finder alive (details: bringup-log.md).
 - `open` layer: our AppKit on WindowServer runs real **TextEdit** (typing, menus, ⌘A/C/V/S, edited marker, Open/Save panel service) and **Stickies** (yellow note, typing). pearOS-style decorations/menus/controls.
