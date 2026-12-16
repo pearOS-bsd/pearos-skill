@@ -1,3 +1,5 @@
+CONTROL CENTER ROUND 10 2026-12-16 (NOT merged): apps feature/cc-remaining f4f007a: notification panel Clear All uses Apple removeAllDelivered on com.apple.usernotifications.listener, click opens app; d feature/mediaremoted + iso feature/mediaremoted-iso build/install usernotificationsd. macos-15 protocol run 49883505079 and apps notificationcenter run 49874373809 still queued (unverified). docs: CONTROLCENTER-REPLACEMENT.md Round 10.
+
 
 CCONTROL CENTER ROUND 4 2026-12-15 (branches feature/cc-remaining-docs, feature/cc-remaining-skill; NOT merged; docs/development/MEDIAREMOTE-WIRE.md): MediaRemote request ids read from code (no Mac VM): XPC dictionary, MRXPC_MESSAGE_ID_KEY = uint64 (category<<56)|index (SendCommand 0x0400000000000001), payloads protobuf NSData / binary plist (format 200).  Trap: extracted cache images have unnamed stubs, Ghidra/REA truncate functions at the first stub call; use objdump -D -b binary over __text.  Still 0 % of MediaRemote implemented; unknown: protobuf field numbers, argument keys per id, handshake.  controlcenter-banner CI (apps feature/cc-remaining) still queued at last look.
 
