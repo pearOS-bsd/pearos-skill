@@ -25,6 +25,8 @@
 - **Often slow or unresponsive**: use short timeouts, background the command, do not block the session. `screencapture` over ssh WORKS since 2026-11-16: a row was added to the system TCC.db (`kTCCServiceScreenCapture` for `/usr/libexec/sshd-keygen-wrapper`, auth_value 2; backup of the database at `/Users/alex/TCC.db.backup-before-screencapture`; to undo: `sudo cp` it back and `sudo killall tccd`). Use `ssh ... screencapture -x /tmp/s.png` then `scp` it and look at it (Read tool on the png).
 
 ## Gotchas that cost hours
+- **darwinator has ONE bootstrap launchd** (a global `launchd_pid` in mach_ipc.c): when any agent starts a private launchd, the clients of the others' launchds look up in the wrong one (Security.framework answers -25291, xpc "Connection invalid").  Retry in a quiet window.  Never `pkill -x launchd` / kill secd, trustd, securityd by name on the shared VM: kill the launchd you started and its children (`pkill -P`).
+- ktrace works on darwinator processes: `ktrace -i -t cn -f out prog`, then `kdump -f out -T | grep NAMI` shows every path a process looked up (use a wrapper script as the launchd path to trace a whole job tree).
 - `kern.darwinator.fast_sleep_ms` is obsolete (IOSurface no longer waits for IOSurfaceRoot); leave it 0. `/root/cur/ccml.sh` starts pearos-helper if it is not running (dzreload.sh kills it).
 - Use `sed -i ''` on FreeBSD; `pkill -f macapps` kills ssh shells whose command line contains the word.
 - The dmesg buffer overflows: loop `dmesg -c >> file`.
