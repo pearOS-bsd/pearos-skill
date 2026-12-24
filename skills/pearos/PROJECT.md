@@ -38,6 +38,7 @@ daemons (d): launchd, notifyd, wsbridge (Mac client lib <-> WindowServer), lsd (
 **Build / test / docs**
 | repo | what |
 |---|---|
+| `base` | base system and kernel of pearOS from FreeBSD source (src.conf, kernel PEAROS, patches); releases `base.txz`/`kernel.txz`/`src.txz` that `iso` verifies |
 | `iso` | builds the image: `build.sh` fetches every repo, assembles a workspace, builds; `licenses/audit.sh`; `iso.yml` workflow |
 | `tests` | cross-repo tests: `smoke/smoke.sh`, open programs, darwinator app tests |
 | `docs` | user + developer docs |
