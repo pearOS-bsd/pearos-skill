@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Which Qdrant collection is which repository?  (names are code_<hash of the path>)   python3 scripts/qdrant-collections.py"""
 import json,urllib.request
-Q='http://localhost:6333'
+from qdrant_conf import URL as Q
 def g(u,d=None): return json.load(urllib.request.urlopen(urllib.request.Request(u,json.dumps(d).encode(),{'content-type':'application/json'}) if d else u))
 rows=[]
 for c in g(Q+'/collections')['result']['collections']:

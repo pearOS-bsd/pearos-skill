@@ -5,10 +5,11 @@ it speaks MCP (JSON-RPC over stdio) to the server directly.
   python3 scripts/qdrant-index.py --tool search_code --path ~/pearOS/d --query "launchd bootstrap"      (a search, for testing)
 Needs: Qdrant on :6333, Ollama with unclemusclez/jina-embeddings-v2-base-code, ~/.pear/qdrant-mcp-server built (scripts/qdrant-setup.sh)."""
 import json,os,subprocess,sys,time,glob
+from qdrant_conf import URL,KEY
 HOME=os.path.expanduser('~'); PEAR=os.environ.get('PEAR_DIR',HOME+'/pearOS')
 NODE=os.environ.get('NODE_BIN') or (sorted(glob.glob(HOME+'/.nvm/versions/node/v22*/bin/node')) or ['node'])[-1]
 SERVER=HOME+'/.pear/qdrant-mcp-server/build/index.js'
-ENV=dict(os.environ,EMBEDDING_PROVIDER='ollama',EMBEDDING_MODEL='unclemusclez/jina-embeddings-v2-base-code',QDRANT_URL='http://localhost:6333',LOG_LEVEL='error',CODE_BATCH_SIZE=os.environ.get('CODE_BATCH_SIZE','8'),EMBEDDING_RETRY_ATTEMPTS='5',
+ENV=dict(os.environ,EMBEDDING_PROVIDER='ollama',EMBEDDING_MODEL='unclemusclez/jina-embeddings-v2-base-code',QDRANT_URL=URL,QDRANT_API_KEY=KEY,LOG_LEVEL='error',CODE_BATCH_SIZE=os.environ.get('CODE_BATCH_SIZE','8'),EMBEDDING_RETRY_ATTEMPTS='5',
   CODE_CUSTOM_IGNORE=os.environ.get('CODE_CUSTOM_IGNORE','upstream/**,catalogs/**,**/*.car,**/*_Generated.*,iso/manifest/**,**/*.txt,**/*.json,**/golden/**,**/*golden*,**/sls_generic.c,**/sls_blobs.c,**/sls_harvest.c,**/sls_hotkey_defaults.c,**/macprobe-out/**,**/build/**,**/test/ref/**,docs/golden/**,**/*.o,**/*.ko,**/*.dylib,**/*.a,**/obj/**'),
   CODE_CUSTOM_EXTENSIONS=os.environ.get('CODE_CUSTOM_EXTENSIONS','.m,.mm,.inc,.tbd,.plist,.sh,.py,.md'))
 # repositories that mix our code with vendored code: extra ignores (the vendored part is upstream's, not ours)

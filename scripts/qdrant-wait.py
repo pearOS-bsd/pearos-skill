@@ -4,7 +4,8 @@ Indexing is SLOW (about 2.4 chunks/s on CPU: a 100 KB change takes ~20 s, a whol
 Never trust a search made right after an edit.  This script: (1) runs reindex_changes for REPO_PATH through the MCP server, (2) waits until every Qdrant collection is green
 (optimizer idle) and its point count is stable for 15 s.  Exit 0 = in sync, 1 = timeout."""
 import json,sys,time,urllib.request,subprocess,os
-def get(p): return json.load(urllib.request.urlopen('http://localhost:6333'+p,timeout=10))['result']
+from qdrant_conf import URL
+def get(p): return json.load(urllib.request.urlopen(URL+p,timeout=10))['result']
 a=sys.argv[1:]; timeout=int(a[a.index('--timeout')+1]) if '--timeout' in a else 1800; repo=next((x for x in a if not x.startswith('--') and x!=str(timeout)),None)
 here=os.path.dirname(os.path.abspath(__file__))
 if repo: subprocess.run([sys.executable,here+'/qdrant-index.py',repo],check=False)

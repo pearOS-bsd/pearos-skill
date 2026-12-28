@@ -4,8 +4,11 @@
 set -e
 mkdir -p "$HOME/.pear/qdrant"
 # 1. Qdrant
+QURL=$(cat "$HOME/.pear/qdrant.url" 2>/dev/null || true); QURL=${QURL:-http://localhost:6333}   # a remote server: its URL in ~/.pear/qdrant.url, its key in ~/.pear/qdrant.key
+if [ "$QURL" = http://localhost:6333 ]; then
 docker inspect qdrant >/dev/null 2>&1 || docker run -d --name qdrant --restart unless-stopped -p 127.0.0.1:6333:6333 -p 127.0.0.1:6334:6334 -v "$HOME/.pear/qdrant:/qdrant/storage" qdrant/qdrant
 docker start qdrant >/dev/null 2>&1 || true
+fi
 # 2. Ollama + the embedding model
 command -v ollama >/dev/null 2>&1 || curl -fsSL https://ollama.com/install.sh | sh
 ollama pull unclemusclez/jina-embeddings-v2-base-code
@@ -18,7 +21,7 @@ python3 "$(dirname "$0")/../patches/mcp-env-ignore.py" "$HOME/.pear/qdrant-mcp-s
 # 4. register in Claude Code (user scope): tools index_codebase, search_code, reindex_changes, contextual_search, index_git_history ...
 if command -v claude >/dev/null 2>&1; then
 	claude mcp remove qdrant >/dev/null 2>&1 || true
-	claude mcp add --scope user qdrant -e EMBEDDING_PROVIDER=ollama -e EMBEDDING_MODEL=unclemusclez/jina-embeddings-v2-base-code -e QDRANT_URL=http://localhost:6333 -e CODE_BATCH_SIZE=8 -e EMBEDDING_RETRY_ATTEMPTS=5 \
+	claude mcp add --scope user qdrant -e EMBEDDING_PROVIDER=ollama -e EMBEDDING_MODEL=unclemusclez/jina-embeddings-v2-base-code -e QDRANT_URL="$QURL" -e QDRANT_API_KEY="$(cat "$HOME/.pear/qdrant.key" 2>/dev/null)" -e CODE_BATCH_SIZE=8 -e EMBEDDING_RETRY_ATTEMPTS=5 \
 		-e "CODE_CUSTOM_IGNORE=upstream/**,catalogs/**,**/*.car,**/*_Generated.*,iso/manifest/**,**/*.txt,**/*.json,**/golden/**,**/*golden*,**/sls_generic.c,**/sls_blobs.c,**/sls_harvest.c,**/sls_hotkey_defaults.c,**/macprobe-out/**,**/build/**,**/test/ref/**,docs/golden/**,**/*.o,**/*.ko,**/*.dylib,**/*.a,**/obj/**" -e "CODE_CUSTOM_EXTENSIONS=.m,.mm,.inc,.tbd,.plist,.sh,.py,.md" \
 		-- "$NODE" "$HOME/.pear/qdrant-mcp-server/build/index.js"
 fi

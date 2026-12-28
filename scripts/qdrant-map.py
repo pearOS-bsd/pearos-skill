@@ -5,7 +5,7 @@ pairs of chunks of DIFFERENT repositories whose vectors are almost the same (cos
 import json,os,sys,time,urllib.request,collections
 import numpy as np
 out=sys.argv[1] if len(sys.argv)>1 else '.'; os.makedirs(out,exist_ok=True)
-Q='http://localhost:6333'
+from qdrant_conf import URL as Q
 def req(path,body=None):
     r=urllib.request.Request(Q+path,json.dumps(body).encode() if body is not None else None,{'Content-Type':'application/json'})
     return json.load(urllib.request.urlopen(r,timeout=120))['result']

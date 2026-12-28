@@ -3,7 +3,8 @@
   python3 scripts/qdrant-search.py "mach port allocate" [-n 8] [--repo d]
 Embeds the query with the same model as the index (Ollama), asks every Qdrant collection, merges by score. Output: score repo/file:start-end, first line."""
 import json,sys,urllib.request
-Q='http://localhost:6333'; O='http://localhost:11434'; M='unclemusclez/jina-embeddings-v2-base-code'
+from qdrant_conf import URL as Q
+O='http://localhost:11434'; M='unclemusclez/jina-embeddings-v2-base-code'
 def post(u,d): return json.load(urllib.request.urlopen(urllib.request.Request(u,json.dumps(d).encode(),{'content-type':'application/json'}),timeout=120))
 a=sys.argv[1:]; n=8; only=None; q=[]
 while a:
