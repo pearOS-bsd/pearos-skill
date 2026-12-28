@@ -19,7 +19,7 @@ for c in cols:
             pl=p['payload']; base=os.path.basename(pl.get('codebasePath','').rstrip('/'))
             repo=base[:-5] if base.endswith('-test') else base
             if not repo or not pl.get('relativePath'): continue  # payload without a repository/file: not a real chunk
-            vec.append(p['vector']); meta.append((repo,pl.get('relativePath',''),pl.get('startLine',0),pl.get('endLine',0),(pl.get('content','')[:110]).replace('\n',' ')))
+            vec.append(p['vector']); meta.append((repo,pl.get('relativePath',''),pl.get('startLine',0),pl.get('endLine',0),pl.get('content','')[:110]))
         off=r.get('next_page_offset')
         if off is None: break
 n=len(vec); print('points',n,'collections',len(cols))
@@ -44,6 +44,6 @@ for a in range(0,n,1024):
         g=a+i; row=S[i]; row[g]=-1; row[rid==rid[g]]=-1
         j=int(row.argmax())
         if row[j]>=0.90 and g<j: links.append([g,j,round(float(row[j]),3)])
-json.dump({'updated':time.time(),'repos':repos,'files':files,'x':[round(float(v),4) for v in P[:,0]],'y':[round(float(v),4) for v in P[:,1]],'z':[round(float(v),4) for v in P[:,2]],
+json.dump({'updated':time.time(),'nl':1,'repos':repos,'files':files,'x':[round(float(v),4) for v in P[:,0]],'y':[round(float(v),4) for v in P[:,1]],'z':[round(float(v),4) for v in P[:,2]],
   'r':[ri[m[0]] for m in meta],'f':[fi[m[0]+'/'+m[1]] for m in meta],'l':[m[2] for m in meta],'e':[m[3] for m in meta],'t':[m[4] for m in meta],'links':links[:3000]},open(out+'/points.json','w'),separators=(',',':'))
 print('written',out+'/points.json','links',len(links))

@@ -1,0 +1,12 @@
+name: code map
+on:
+  push:
+    paths: [site/**, scripts/map-test.js, .github/workflows/map.yml]
+  pull_request:
+    paths: [site/**, scripts/map-test.js]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/map-test.js

@@ -34,12 +34,36 @@ branch gets a slice of the circle proportional to the number of files under it, 
 | Rotate / zoom / pan | Drag · scroll · right-drag (or the touch equivalents) |
 | Inspect | Click any node. A **file** lists its chunks (each one links to the exact lines on GitHub), its near-duplicates and its closest files. A **repository** lists what it shares with other repositories and its largest files |
 | Open the source | **Open on GitHub** goes to `blob/main/<path>`, and each chunk to `#Lx-Ly` |
-| Filter | Type a path, symbol or text (`/` focuses the field): matching files and their branches stay lit |
+| Search | `/` focuses the field. Results are ranked (file name, then path, then text), show the matching lines (each links to GitHub) and light up those files in the graph. See [Search](#search) |
 | Show or hide repositories | Click a repository in the sidebar; **only** isolates it and flies to it; layers fold |
 | Share a view | **Copy link**: the URL hash (`#n=f:<repo>/<path>`, `#n=r:<repo>`) reopens the same node |
 | Shortcuts | `R` fit · `A` auto-rotate · `D` duplicates · `L` labels · `T` theme · `F` full screen · `Esc` clear |
 
-The page reloads `points.json` every minute and updates in place, keeping the camera and the selection. It has a dark
+## Search
+
+| Type | Finds |
+|---|---|
+| `launchd bootstrap` | Files that contain **both** words (in the name, path or text) |
+| `"int main"` | The exact phrase |
+| `repo:dyld` | One repository (an exact name wins: `repo:d` is only `d`; otherwise part of a name) |
+| `path:Sources` | Part of `repo/path` |
+| `ext:c ext:h` | These extensions (a repeated filter means either) |
+
+Keys in the field: `Up` / `Down` move, `Enter` opens the file in the map, `Ctrl+Enter` opens its first matching line on
+GitHub, `Esc` clears. Hidden repositories are not searched.
+
+The text searched is what the index keeps: the **first 110 characters of every chunk**, not whole files. Line numbers are
+exact when `points.json` has `nl: 1`; an older export shows the line range of the chunk.
+
+## How it stays fast
+
+- One Web Worker downloads and parses `points.json` and does the searching, so typing is never blocked.
+- The graph is a fixed radial tree (no physics), drawn by plain WebGL in five draw calls (stars, tree lines, duplicate
+  curves, nodes, particles). No graphics library.
+- A frame is drawn only when something changes; with auto-rotate off the page is idle.
+- Every minute the page sends a `HEAD` request and downloads the index again only when its `ETag` changed.
+
+The page updates in place, keeping the camera and the selection. It has a dark
 (default) and a light theme, respects *reduced motion*, and works on phones.
 
 ## Architecture layers
@@ -59,8 +83,8 @@ A lower layer never depends on a higher one. The map uses this order for colours
 
 ```
 pearOS repositories ──► local Qdrant index ──► qdrant-map.py ──► points.json ──► this page
-   (~/pearOS)          (one vector per chunk)   (UMAP → 3D,        (static,        (3d-force-graph,
-                                                 duplicates ≥ 0.90)  ~1 MB)          GitHub Pages)
+   (~/pearOS)          (one vector per chunk)   (UMAP → 3D,        (static,        (WebGL + worker,
+                                                 duplicates ≥ 0.90)  ~11 MB)         GitHub Pages)
 ```
 
 1. Every repository is indexed into a local [Qdrant](https://qdrant.tech) instance, one vector per code chunk.
@@ -75,7 +99,7 @@ pearOS repositories ──► local Qdrant index ──► qdrant-map.py ──�
 [`pearos-skill/site/index.html`](https://github.com/pearOS-bsd/pearos-skill/blob/main/site/index.html), then run:
 
 ```sh
-sh scripts/map-publish.sh      # in pearos-skill, with Qdrant running on localhost:6333
+sh scripts/map-publish.sh      # in pearos-skill; Qdrant: localhost:6333, or ~/.pear/qdrant.url and qdrant.key
 ```
 
 ### `points.json` format
@@ -83,6 +107,7 @@ sh scripts/map-publish.sh      # in pearos-skill, with Qdrant running on localho
 | Key | Type | Meaning |
 |---|---|---|
 | `updated` | number | Unix time of the export |
+| `nl` | 1 | The snippets in `t` keep their newlines |
 | `repos`, `files` | string[] | Lookup tables (`files` entries are `<repo>/<path>`) |
 | `x`, `y`, `z` | number[] | Position of each chunk |
 | `r`, `f` | int[] | Repository / file index of each chunk |
@@ -92,4 +117,4 @@ sh scripts/map-publish.sh      # in pearos-skill, with Qdrant running on localho
 
 ## Licence
 
-BSD-2-Clause. See [LICENSE](LICENSE). The page loads [3d-force-graph](https://github.com/vasturiano/3d-force-graph) (MIT, bundles three.js) from jsDelivr.
+BSD-2-Clause. See [LICENSE](LICENSE). The page loads no script library; the fonts come from Google Fonts.
