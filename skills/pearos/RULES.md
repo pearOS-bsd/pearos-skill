@@ -29,6 +29,9 @@
 ## Keeping the always-on summary right
 18. The essentials (layers, the dependency rule, the never-forget rules) also live in `claude-md/pearos.md`, copied by `scripts/install.sh` into `~/.claude/CLAUDE.md` and `~/pearOS/CLAUDE.md` as a marked block, so they are in context in every session even when this skill is not invoked. When you change layers, repositories or rules: update `claude-md/pearos.md` and `DEPENDENCIES.md` together, run `sh scripts/install.sh` (or only the block step), commit.
 
+## Agents
+- Every agent brief: keep `~/.pear/status/<name>.md` up to date (overwrite after each step: time, step, numbers, blockers, next). On "status", read those files first.
+
 ## Talking
 13. The user speaks **Romanian**: answer in Romanian, short and concrete. Code, commits, docs and READMEs in English (simple words in public-facing text).
 14. Use **caveman** mode for long autonomous work to save tokens (see TOOLS.md) — never in commit messages, docs, code or when explaining a decision to the user.
