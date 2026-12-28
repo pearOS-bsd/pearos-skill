@@ -2,13 +2,17 @@
 """Export the whole Qdrant index as a 3D map: python3 scripts/qdrant-map.py OUTDIR   (use ~/.pear/venv/bin/python for UMAP)
 Writes OUTDIR/points.json: every chunk as a point (x,y,z from UMAP of the 768-d vectors, falling back to PCA), its repository, file, lines and a snippet, plus "links":
 pairs of chunks of DIFFERENT repositories whose vectors are almost the same (cosine >= 0.90): the same idea implemented twice (see RULES 16)."""
-import json,os,sys,time,urllib.request,collections
+import json,os,sys,time,urllib.request,collections,subprocess
 import numpy as np
 out=sys.argv[1] if len(sys.argv)>1 else '.'; os.makedirs(out,exist_ok=True)
 from qdrant_conf import URL as Q
 def req(path,body=None):
     r=urllib.request.Request(Q+path,json.dumps(body).encode() if body is not None else None,{'Content-Type':'application/json'})
     return json.load(urllib.request.urlopen(r,timeout=120))['result']
+# The map is public: only public repositories of the organisation go into it.  If the list cannot be read, nothing is exported.
+public={r['name'] for r in json.loads(subprocess.check_output(['gh','repo','list','pearOS-bsd','--visibility','public','-L','1000','--json','name']))}
+if not public: sys.exit('qdrant-map: no public repository list, not exporting')
+skipped=collections.Counter()
 cols=[c['name'] for c in req('/collections')['collections']]
 vec=[];meta=[]
 for c in cols:
@@ -19,10 +23,12 @@ for c in cols:
             pl=p['payload']; base=os.path.basename(pl.get('codebasePath','').rstrip('/'))
             repo=base[:-5] if base.endswith('-test') else base
             if not repo or not pl.get('relativePath'): continue  # payload without a repository/file: not a real chunk
+            if repo not in public: skipped[repo]+=1; continue
             vec.append(p['vector']); meta.append((repo,pl.get('relativePath',''),pl.get('startLine',0),pl.get('endLine',0),pl.get('content','')[:110]))
         off=r.get('next_page_offset')
         if off is None: break
 n=len(vec); print('points',n,'collections',len(cols))
+if skipped: print('left out (not a public repository):',dict(skipped))
 if n==0: json.dump({'updated':time.time(),'repos':[],'files':[],'x':[],'y':[],'z':[],'r':[],'f':[],'l':[],'e':[],'t':[],'links':[]},open(out+'/points.json','w')); sys.exit(0)
 X=np.asarray(vec,dtype=np.float32); X/=np.maximum(np.linalg.norm(X,axis=1,keepdims=True),1e-9)
 try:
