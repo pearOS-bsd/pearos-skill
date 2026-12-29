@@ -55,6 +55,11 @@ COREFOUNDATION 2026-12-29 (agent corefoundation; CoreFoundation feat/cf-finish, 
 
 SWIFTUI CI + SHEET/ALERT 2026-12-29 (agent swiftui-ci; SwiftUI main 3d10a2d, CI all 7 jobs green on it; docs UNMODIFIED.md, GAPS.md): cancelled macOS jobs = GitHub had no runner (rerun --failed). Fixed: Binding not @frozen (every Apple-built program passing one crashed), SwiftUI extensions of core types now exported under Apple's names too, View.sheet/alert added. 2575 of 3598 imported names (71.6 % with the accessibility modifiers on branch ci/swiftui-mac); App Store, Mail, QuickTime, iPhone Mirroring miss none (not run). OPEN next: Apple's Observation instead of OpenObservation; NSAlert under DYLD override aborts (SwiftUIGlue2); EnvironmentValues keys, searchable. Mac VM trick: kill the ControlCenter crash loop (launchctl bootout gui/501/com.apple.controlcenter) or builds crawl.
 
+## 2026-12-30 open/save panel crash and login window keys
+- Panel service: crashes fixed. darwinator main (256feb0): `st_dev` of devfs = its fsid (`/dev` had no volume, died in `TNode::GetPermissions`). The `~/Library/Containers` crash was already fixed in iso. Panel is STILL BLANK on the dv26 image (`com.apple.view-bridge` endpoint invalid; that image lacks newer jobs): check on the next image.
+- Login/lock screen: WindowServer main 88e55bd (login window alone has the keyboard), apps main 910ec10 (clock window level 1999). arm64 not checked (GitHub runner never took the job).
+- Trap: a VM of an image loads `/boot/modules/darwinator.ko` from the ISO; a loader `darwinator_name=` on a second disk fails silently (the loader sees only the boot disk). Check `ls -l` of the module and `kldstat` size.
+
 ## 2026-12-29 leftovers
 - coreservicesd: components of `~/Library/Components` (d main); macdeps: component resources. comp-mac.sh identical, 55/55.
 - langid: our `langid.inv` booted on pearOS, same answers as Apple's and the Mac (10/10).
