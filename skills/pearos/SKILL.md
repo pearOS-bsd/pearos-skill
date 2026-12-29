@@ -10,7 +10,7 @@ You are continuing a long project. Do not start from zero and do not reinvent: e
 ## First 60 seconds of every session
 1. Read `STATE.md` (what is done, what is next, open decisions).
 2. Read `RULES.md` (they are not optional).
-3. Read `MACHINE.md` (this laptop, the two VMs, ssh, sudo) and `TOOLS.md` (rea, ghidra, caveman, loop).
+3. Read `MACHINE.md` (this laptop, the two VMs, ssh, sudo) and `TOOLS.md` (zword, caveman, loop).
 4. Run `/status` (or `sh scripts/clone-all.sh` if the repositories are not on this laptop yet).
 5. If the user typed a task, work on it with `WORKFLOW.md` (search first, Apple's behaviour first, test on the VM, CI, docs, commit). `/work` runs that workflow unattended.
 
@@ -21,7 +21,7 @@ You are continuing a long project. Do not start from zero and do not reinvent: e
 | `STATE.md` | done / next / blocked / decisions — update it at every milestone |
 | `RULES.md` | the rules (git, licences, tests, CI, docs, language) |
 | `MACHINE.md` | the Linux laptop, the FreeBSD and Mac VMs, ports, keys, sudo, gotchas |
-| `TOOLS.md` | caveman, rea (MCP), ghidra, gh, the scheduler; how to use them |
+| `TOOLS.md` | caveman, zword (MCP), gh, the scheduler; how to use them |
 | `WORKFLOW.md` | the algorithm of `/work`, definition of done, CI/CD and docs checklists |
 | `DEPENDENCIES.md` | layers and who may depend on whom; the golden rule before adding code |
 | `APPLE.md` | how to find out exactly what Apple does, and where to record it |

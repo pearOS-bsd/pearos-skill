@@ -5,7 +5,11 @@ The Claude skill that makes the model "talk like a caveman" (JuliusBrussee/cavem
 - Install: `claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman` (done by `scripts/install.sh`).
 - Use it in `/work` and overnight loops. Never for commit messages, docs, code, or decisions explained to the user. `/caveman-stats`, `/caveman-compress` exist.
 
-## rea (MCP) and Ghidra — reverse engineering
+## Zword (MCP `zword`) — reverse engineering
+Use this, not rea/Ghidra (owner, 2026-12-29). Release binary in `~/.pear/tools/zword` (README there), runs offline in a container: `mcp.sh` (MCP, user scope), `z.sh` (CLI).
+It sees `~/.pear` and `~/pearOS` read-only. It reads a dyld shared cache directly (`dyld-cache`).
+
+## rea and Ghidra — retired 2026-12-29, kept for reference
 - Install REA by its own guide (github.com/morluto/rea, npm `rea-agents`): `npx -y rea-agents setup --client claude_code` (preview with `rea setup --client claude_code --dry-run --json`, check with `rea doctor`; Ghidra is the free engine; `scripts/install.sh` runs the setup). `rea` is an MCP server (tools `mcp__rea__*`); its provider for Mach-O is **Ghidra 12.x** (headless, needs a JVM). Load the tools with ToolSearch (`select:mcp__rea__open_binary,mcp__rea__procedure_pseudo_code,...`).
 - Flow: copy a **thin x86_64 slice** of the Apple binary into `$CLAUDE_JOB_DIR/tmp` (never into a repo): `python3` fat-header cut (see bringup-log "Dock decompile") → `open_binary path` → `search_procedures pattern (mode: regex, detail: summary|complete)` → `procedure_pseudo_code procedure=NAME` / `procedure_assembly` / `read_bytes address length` / `search_strings` / `xrefs`.
 - Big results are saved to a file: filter with python/jq, do not paste them. Ghidra needs ~minutes to analyse a 5 MB binary the first time (`search_*` may be moved to background: wait for the notification).
@@ -46,5 +50,5 @@ Copy `/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache
 ## Looking inside closed Mac libraries (2026-11-22)
 - On the lab VM: `darwinator/tools/bp.c` (ptrace breakpoints; `/tmp/bp PID ADDR..`, ADDR = unslid cache address + 0x1940c000; kill stale `bp` first, 'Device busy' = already traced). Build on the dev FreeBSD VM.
 - On the Mac VM: `lldb -b -s cmd` via `launchctl asuser 501` (run_gui scripts under /tmp/akh), `breakpoint set -a <addr + 0xeef9000>`, plain `expression`/`register read` lines after `continue` (not `breakpoint command add`); `DYLD_INSERT_LIBRARIES` needs a re-signed binary (`codesign --force --sign -`) and must be set inside `perl -e '$ENV{...}=...; exec @ARGV'`.
-- Symbols and addresses: `ipsw dyld macho dsc/dyld_shared_cache_x86_64h <Framework> --symbols`, `ipsw dyld a2s`; decompile with REA (`open_binary ~/.pear/extracted/<name>`, one binary open at a time, analysis takes ~10 minutes).
+- Symbols and addresses: `ipsw dyld macho dsc/dyld_shared_cache_x86_64h <Framework> --symbols`, `ipsw dyld a2s`; decompile with Zword (`open_binary ~/.pear/extracted/<name>`, one binary open at a time, analysis takes ~10 minutes).
 - Lab VM stack: restart everything (`scratchpad/full.sh`), wait ~100 s; `gmake clean` after a header change.
