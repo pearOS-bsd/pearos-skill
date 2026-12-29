@@ -1,3 +1,5 @@
+SWIFTUI SF SYMBOLS 2026-12-29 (agent swiftui-run; SwiftUI main, docs SwiftUI/docs/UNMODIFIED.md and GAPS.md): our SwiftUI draws SF Symbols from CoreGlyphs as Apple does (sizes, baselines, system colours equal on the Mac, tests/symbols; seen in a window on pearOS); OpenRenderBox draws CGImages. WindowServer shows nothing for gray+alpha layer contents. Preview (signal 10) and Photos (abort) die on pearOS with Apple's SwiftUI too; Preview needs Hydra.framework (macdeps gap).
+
 COREFOUNDATION 2026-12-29b (agent corefoundation2; CoreFoundation feat/cf-finish, docs COREFOUNDATION.md "Apple's applications on ours"): Apple's Finder, Dock, TextEdit, Calculator RUN on our CF on the Mac VM (DYLD_FRAMEWORK_PATH); parity 2304/2415. Not yet retried on a darwinator image. Left: 135 stubs, ~1300 private methods.
 
 IMAGEIO ROUND 3 2026-12-29 (agent imageio; docs IMAGEIO.md): HEIC (libde265 unmodified in upstream/, own HEIF reader, pixels within 2/255 of Apple), WebP, ICO, 3 private functions; same numbers on FreeBSD. NOT default in image: no PDF/RAW/PSD/JP2/KTX reading, no HEIC writing, 48 imported stubs.
