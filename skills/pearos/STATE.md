@@ -26,6 +26,13 @@ COREFOUNDATION 2026-12-29 (agent corefoundation; CoreFoundation feat/cf-finish, 
 
 SWIFTUI CI + SHEET/ALERT 2026-12-29 (agent swiftui-ci; SwiftUI main 3d10a2d, CI all 7 jobs green on it; docs UNMODIFIED.md, GAPS.md): cancelled macOS jobs = GitHub had no runner (rerun --failed). Fixed: Binding not @frozen (every Apple-built program passing one crashed), SwiftUI extensions of core types now exported under Apple's names too, View.sheet/alert added. 2575 of 3598 imported names (71.6 % with the accessibility modifiers on branch ci/swiftui-mac); App Store, Mail, QuickTime, iPhone Mirroring miss none (not run). OPEN next: Apple's Observation instead of OpenObservation; NSAlert under DYLD override aborts (SwiftUIGlue2); EnvironmentValues keys, searchable. Mac VM trick: kill the ControlCenter crash loop (launchctl bootout gui/501/com.apple.controlcenter) or builds crawl.
 
+## 2026-12-29 leftovers
+- coreservicesd: components of `~/Library/Components` (d main); macdeps: component resources. comp-mac.sh identical, 55/55.
+- langid: our `langid.inv` booted on pearOS, same answers as Apple's and the Mac (10/10).
+- swift-runtime main: suite 487/488 same, 1 known, 0 others. Both old differences were the macOS side (timer order; UnicodeLongTest cut at 120 s).
+- Input methods: WindowServer `fix/keyfocus-front` pushed, NOT merged (not checked on the Mac, failure not reproduced); imklaunchagent launch still open (docs INPUT-METHODS.md).
+- Trap: a test WindowServer must be built with `gmake full` (plain `make` has no KMS: the VM stays on the splash for ever).
+
 ## 2026-12-29 coreservicesd (list point 4) finished
 - d `darwin/coreservicesd`: CLVCacheable, ComponentMgr (`compmgr.h`), ServerStatus 10051, directory tree; CLV table byte-equal to Apple's, ComponentMgr 54/54 records and same CarbonCore output (`test/comp-mac.sh`, CI), Finder run on a dv26 VM (pictures `~/.pear/pics/coreservicesd/`). Wire: research `docs/CORESERVICESD-WIRE.md`.
 - Gotchas: cacheable requests are {options, handle, command}; Apple's daemon exits on an unknown handle (do not probe it on a shared Mac). ComponentMgr without a handle = no system components.
