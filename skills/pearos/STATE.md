@@ -1,5 +1,7 @@
 COREFOUNDATION 2026-12-29b (agent corefoundation2; CoreFoundation feat/cf-finish, docs COREFOUNDATION.md "Apple's applications on ours"): Apple's Finder, Dock, TextEdit, Calculator RUN on our CF on the Mac VM (DYLD_FRAMEWORK_PATH); parity 2304/2415. Not yet retried on a darwinator image. Left: 135 stubs, ~1300 private methods.
 
+IMAGEIO ROUND 3 2026-12-29 (agent imageio; docs IMAGEIO.md): HEIC (libde265 unmodified in upstream/, own HEIF reader, pixels within 2/255 of Apple), WebP, ICO, 3 private functions; same numbers on FreeBSD. NOT default in image: no PDF/RAW/PSD/JP2/KTX reading, no HEIC writing, 48 imported stubs.
+
 IMAGEIO ROUND 2 2026-12-29 (agent imageio; ImageIO main merged, CI green both runners, docs IMAGEIO.md): sips converts/resizes/rotates through ours; JPEG reads within 3/255 on 918 of 943 rows (chroma upsampled per block, as AppleJPEG); CMYK, TIFF Exif, XMP written; 4 private calls. NOT in the image on purpose: no HEIC/RAW/WebP/PDF, 51 imported stubs.
 
 IMAGEIO 2026-12-29 (agent imageio; ImageIO main 9dedda6, docs IMAGEIO.md): our ImageIO.framework first pass (PNG, JPEG, TIFF, GIF, BMP, icns, metadata; libjpeg-turbo/libpng/libtiff/giflib). Mac VM and FreeBSD: reading 1219/1227 lines, metadata 44/45, read-back 2051/2222 vs Apple. 267 private functions are stubs: NOT in the image; next CGImageCreateCopyWithParameters (sips convert). macOS CI only queued, arm64 not checked.
