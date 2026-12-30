@@ -71,6 +71,12 @@ COREFOUNDATION 2026-12-29 (agent corefoundation; CoreFoundation feat/cf-finish, 
 
 SWIFTUI CI + SHEET/ALERT 2026-12-29 (agent swiftui-ci; SwiftUI main 3d10a2d, CI all 7 jobs green on it; docs UNMODIFIED.md, GAPS.md): cancelled macOS jobs = GitHub had no runner (rerun --failed). Fixed: Binding not @frozen (every Apple-built program passing one crashed), SwiftUI extensions of core types now exported under Apple's names too, View.sheet/alert added. 2575 of 3598 imported names (71.6 % with the accessibility modifiers on branch ci/swiftui-mac); App Store, Mail, QuickTime, iPhone Mirroring miss none (not run). OPEN next: Apple's Observation instead of OpenObservation; NSAlert under DYLD override aborts (SwiftUIGlue2); EnvironmentValues keys, searchable. Mac VM trick: kill the ControlCenter crash loop (launchctl bootout gui/501/com.apple.controlcenter) or builds crawl.
 
+## 2026-12-30 open panel draws; input and Save sheet still broken
+- Blank panel fixed: WindowServer main 78fea3b (the glass walk follows `CALayerHost`; "under" is drawn without a glass shape). CI green. Details: docs `development/WEBKIT.md`, "Open and Save panels".
+- Needs on an old image: `imklaunchagent` job + `/System/Library/LaunchAgents/com.apple.imklaunchagent.plist` (else the service aborts in ViewBridge, "unable to create semaphore"); current iso writes the plist. `hid-services` (d branch) is not needed to draw.
+- NOT working: no click or key reaches the panel; the Save sheet is attached but not shown; sidebar empty (sharedfilelistd not tried). No file was opened or saved. Next: find how ViewBridge forwards events to the service (host side), then sheet ordering.
+- Test VM tricks: a runner job under the stack launchd gives shell-started apps the right bootstrap; `macdesktop` owns WindowServer (restart it, not only the stack); repeated stack restarts leak carender-stub until OOM, reboot instead.
+
 ## 2026-12-30 CFNetwork URL loading, first part
 - CFNetwork main 3c943bf `framework/src/URL`: NSURLRequest/Response, cookies (binarycookies), NSURLCache (Cache.db), NSURLSession over HTTP/1.1; 468/953 names, not the default. `framework/test/run-url.sh` on a Mac: 9 sections + 4 cross-reads equal.
 - Left: HTTP/2, connection reuse, auth challenges, background sessions, NSURLConnection/NSURLProtocol, private `_CF*`; TLS via NSURLSession and these classes on pearOS untested.
