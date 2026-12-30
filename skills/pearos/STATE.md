@@ -67,6 +67,11 @@ COREFOUNDATION 2026-12-29 (agent corefoundation; CoreFoundation feat/cf-finish, 
 
 SWIFTUI CI + SHEET/ALERT 2026-12-29 (agent swiftui-ci; SwiftUI main 3d10a2d, CI all 7 jobs green on it; docs UNMODIFIED.md, GAPS.md): cancelled macOS jobs = GitHub had no runner (rerun --failed). Fixed: Binding not @frozen (every Apple-built program passing one crashed), SwiftUI extensions of core types now exported under Apple's names too, View.sheet/alert added. 2575 of 3598 imported names (71.6 % with the accessibility modifiers on branch ci/swiftui-mac); App Store, Mail, QuickTime, iPhone Mirroring miss none (not run). OPEN next: Apple's Observation instead of OpenObservation; NSAlert under DYLD override aborts (SwiftUIGlue2); EnvironmentValues keys, searchable. Mac VM trick: kill the ControlCenter crash loop (launchctl bootout gui/501/com.apple.controlcenter) or builds crawl.
 
+## 2026-12-30 CFNetwork URL loading, first part
+- CFNetwork main 3c943bf `framework/src/URL`: NSURLRequest/Response, cookies (binarycookies), NSURLCache (Cache.db), NSURLSession over HTTP/1.1; 468/953 names, not the default. `framework/test/run-url.sh` on a Mac: 9 sections + 4 cross-reads equal.
+- Left: HTTP/2, connection reuse, auth challenges, background sessions, NSURLConnection/NSURLProtocol, private `_CF*`; TLS via NSURLSession and these classes on pearOS untested.
+- Traps: Python HTTPServer looks up the host name in server_bind (35 s on CI Macs); open Foundation headers need `framework/objc-freebsd` shims; syntax check on the laptop with clang against the CI's header tree.
+
 ## 2026-12-30 open/save panel crash and login window keys
 - Panel service: crashes fixed. darwinator main (256feb0): `st_dev` of devfs = its fsid (`/dev` had no volume, died in `TNode::GetPermissions`). The `~/Library/Containers` crash was already fixed in iso. Panel is STILL BLANK on the dv26 image (`com.apple.view-bridge` endpoint invalid; that image lacks newer jobs): check on the next image.
 - Login/lock screen: WindowServer main 88e55bd (login window alone has the keyboard), apps main 910ec10 (clock window level 1999). arm64 not checked (GitHub runner never took the job).
