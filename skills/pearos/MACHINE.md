@@ -24,6 +24,11 @@
 - Used for: building Mach-O (`open/build-appkit.sh` via `open/deploy.sh`), `otool`, `lipo`, reading Apple files (via `macdeps`), measuring the real Dock/Finder.
 - **Often slow or unresponsive**: use short timeouts, background the command, do not block the session. `screencapture` over ssh WORKS since 2026-11-16: a row was added to the system TCC.db (`kTCCServiceScreenCapture` for `/usr/libexec/sshd-keygen-wrapper`, auth_value 2; backup of the database at `/Users/alex/TCC.db.backup-before-screencapture`; to undo: `sudo cp` it back and `sudo killall tccd`). Use `ssh ... screencapture -x /tmp/s.png` then `scp` it and look at it (Read tool on the png).
 
+## Apple silicon Mac as SwiftUI build host (measured 2026-12-31)
+- `SwiftUI/tools/remote-build.sh` (`REMOTE_HOST`, `REMOTE_USER`) cross-builds the x86_64 framework on the owner's M1: 437 s clean against 998 s on the Mac VM (4 cores, loaded), 102 s with nothing changed. See the SwiftUI README.
+- It is the owner's PERSONAL account: work only in `~/pearos-build`, install nothing, no sudo, no settings. Its address is in no repository (ask the owner).
+- Build only: tests still run on the x86_64 Mac VM.
+
 ## Gotchas that cost hours
 - **Never `pkill -f` a pattern with a service name on a booted image** (`iconservicesagent`, `lsd`, ...): it kills the stack launchd too, whose command line lists the job plists; then Finder loops (SIGBUS in _RegisterApplication). To log out in a test VM: `kill $(cat /var/run/wsbsd/launchd.<user>.pid)` (with smbios.system.product=wsbsd-ci it signs in again by itself). `wswins` lists windows that are not on screen: use `WSWINS_ONSCREEN=1`.
 - **(until the bootstrap-domains branch is merged and the module reloaded) darwinator has ONE bootstrap launchd** (a global `launchd_pid` in mach_ipc.c): when any agent starts a private launchd, the clients of the others' launchds look up in the wrong one (Security.framework answers -25291, xpc "Connection invalid").  Retry in a quiet window.  With bootstrap domains (docs development/LAUNCHD-DOMAINS.md) a second launchd is a private domain and does not disturb the first; stack scripts kill only their own launchd (pid file).  Never `pkill -x launchd` / kill secd, trustd, securityd by name on the shared VM: kill the launchd you started and its children (`pkill -P`).
