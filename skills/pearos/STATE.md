@@ -1,5 +1,7 @@
 REMOTE VIEW COVERAGE, NOT FINISHED 2026-12-31 (agent panels4; branch panels4-remote-cover in SkyLight, WindowServer, apps, docs; not on main): a covered panel is detected and 1318 sent to the service, the normal Open works, but the covered Open button still acts (30479 never called). Resume notes: ~/.pear/status/panels4.md "Resume here".
 
+CFNETWORK AUTHENTICATION 2026-12-31 (agent cfnetwork; CFNetwork main cfb10fc, docs SYSTEMCONFIGURATION.md): NSURLSession 401/407 challenges, NSURLCredentialStorage (memory only), client certificates = macOS 26.7.2 (urltest auth, cert; CI green). Fixed: CFHTTPAuthentication found no realm. Traps: CFStreamCreatePairWithSocketToHost is CoreFoundation's and gives the system's streams in a test linked with our objects (use CFStreamCreatePairWithSocketToCFHost). 497/953. Next: HTTP/2, NSURLConnection.
+
 CFNETWORK TLS/PROXY + PEAROS 2026-12-31 (agent cfnetwork; CFNetwork main de30fb8, docs SYSTEMCONFIGURATION.md): NSURLSession server certificate challenge and HTTP/HTTPS/SOCKS/PAC proxies = macOS 26.7.2 (CI green); URL classes with our streams run on pearOS dv26 with the Mac's output (framework/test/run-url-remote.sh). Next: authentication (401/407, credential storage), HTTP/2, NSURLConnection. 474/953, not the default. Traps: dv26 root is read-only (nullfs/tmpfs over /etc, /usr/libexec/pearos); stack starts only after typing the login password; its sshd refuses root; PACSupport.js is looked for beside the binary.
 
 
