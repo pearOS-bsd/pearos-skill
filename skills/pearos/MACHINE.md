@@ -30,6 +30,7 @@
 - Build only: tests still run on the x86_64 Mac VM.
 
 ## pearOS test image (2027-01-01): use this, not dv26
+- The image kernel (`kern.ident` PEAROS) has darwinator BUILT IN: `refresh.sh PORT module darwinator.ko` changes nothing there. To try a new module: extract a GENERIC kernel to /boot/generic with the module, `darwinator_load="YES"`, `nextboot -k generic`. No compiler and no /usr/include in the image: `pkg install llvm19` plus a sysroot from base.txz builds native test programs.
 - `~/.pear/testimage/pearos-test.qcow2` (2.7 GB, read-only): a writable UFS install of iso main (GPT: ESP + UFS root + 4 GB swap), NOT an ISO, never published or written to a medium. Versions: `/usr/share/pearos/testimage.txt` inside it. Do not modify it; work in overlays.
 - `S=~/pearOS/pearos-skill/scripts/testimage`; `sh $S/testvm.sh start NAME PORT` (overlay `~/.pear/work/NAME/vm/test.qcow2`, Mac cache disk cache7.img read-only, 6 GB RAM, alex signs in by itself; `SMBIOS=wsbsd-gl` for the login window); `sh $S/testvm.sh ssh PORT 'CMD'` (root, key `~/fbsd-vm/id_ed25519`); `sh $S/testvm.sh stop NAME PORT`. The desktop is up about 3 minutes after the start. Do not use a NAME whose `vm/` folder already holds another VM.
 - Newer modules and libraries: `sh $S/refresh.sh PORT module darwinator.ko` (reboots and prints the loaded module), `sh $S/refresh.sh PORT file LOCAL /absolute/path`, `sh $S/refresh.sh PORT tar LOCAL.tar /absolute/dir`. /System/Library and /usr/lib are memory copies made at each boot; the script writes the disk under them too, so the change stays.
