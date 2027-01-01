@@ -1,5 +1,7 @@
 COREFOUNDATION 2027-01-01 (agent corefoundation4; CoreFoundation main 2e23161, macdeps, docs development/COREFOUNDATION.md): ImageIO aborted on our CFDictionary class name (__NSDictionaryI/M, __NSArrayI/M now); time zone UTC->GMT; UAX 9 over classes; macdeps copies AppKit *.data (the spell checker killed Finder/TextEdit). Parity 3374/3509. Booted VM wants the -foundation artifact. Left: ~128 stubs, methods by name, Disk Utility does not open, empty-collection singletons.
 
+RUN LOOP STALL FIXED 2027-01-01 (agent runloop-stall; darwinator main e04b849, docs development/WORKQ.md "Threads that have no request", test tests/c/wqphantom.c): the "open bug" of CFNetwork round 4 below was darwinator: a spare pool thread of the workqueue entered user space without a thread request, libdispatch's pending count (`dgq_pending`) went negative and later requests were never made (timers, blocks, run loop time-outs lost). Verified on dv26 with the desktop restarted: 2000 passes of runloop_stall, none stalled. dv26 still carries the old module (`/boot/modules/darwinator.ko`, the ESP override does not replace it; replace it by patching the rc scripts of a private overlay or kldunload/kldload). The CFNETTEST_POKE workaround of the CFNetwork tests can go with a new image.
+
 ## 2027-01-01 UIFoundation round 6
 `/open` built on FreeBSD uses our UIFoundation (`UIFOUNDATION=own`, default), CI `appkit-bsd` in open; left-to-right selection navigation equals Apple's. Left: bidi navigation, real non-contiguous layout (docs development/UIFOUNDATION.md).
 
