@@ -29,7 +29,7 @@ start)
 		-device qemu-xhci -device usb-kbd -device usb-tablet -smbios "type=1,product=${SMBIOS:-wsbsd-ci}" \
 		-netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 \
 		-monitor "unix:$W/mon.sock,server,nowait" -chardev "socket,id=ser,path=$W/serial.sock,server=on,wait=off,logfile=$W/serial.log" -serial chardev:ser \
-		-pidfile "$W/qemu.pid" -daemonize
+		-pidfile "$W/qemu.pid" $QEMUEXTRA -daemonize
 	n=0
 	until vm_ssh "$PORT" true 2>/dev/null; do
 		n=$((n+1)); [ "$n" -lt 60 ] || { echo "no ssh after 10 minutes; see $W/serial.log"; exit 1; }
