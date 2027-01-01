@@ -3,7 +3,7 @@
 #   sh testvm.sh start NAME PORT     overlay ~/.pear/work/NAME/vm/test.qcow2 (kept if it exists), boot, wait for ssh
 #   sh testvm.sh ssh PORT 'CMD'      root shell command
 #   sh testvm.sh stop NAME PORT      power off
-# Variables: BASE (the image), CACHE (the Mac cache disk), SMBIOS (wsbsd-ci: alex signs in by itself; wsbsd-gl: login window), RAM (MB), CPUS
+# Variables: BASE (the image), CACHE (the Mac cache disk), SMBIOS (wsbsd-ci: alex signs in by itself; wsbsd-gl: login window), RAM (MB), CPUS, GPU (gl: virgl)
 set -e
 BASE="${BASE:-$HOME/.pear/testimage/pearos-test.qcow2}"
 CACHE="${CACHE:-$HOME/.pear/isotest/cache7.img}"
@@ -19,7 +19,10 @@ start)
 	mkdir -p "$W"
 	[ -f "$W/test.qcow2" ] || qemu-img create -q -f qcow2 -b "$BASE" -F qcow2 "$W/test.qcow2"
 	[ -f "$W/vars.fd" ] || cp /usr/share/OVMF/OVMF_VARS_4M.fd "$W/vars.fd"
-	qemu-system-x86_64 -name "pear-$NAME" -accel kvm -cpu host -m "${RAM:-6144}" -smp "${CPUS:-4}" -machine q35 -vga virtio -display none \
+	# GPU=gl: virtio-vga-gl (virgl, the host GPU renders); default: 2D virtio-vga
+	GPUARGS="-vga virtio -display none"
+	[ "$GPU" != gl ] || GPUARGS="-vga none -device virtio-vga-gl,xres=1920,yres=1080 -display egl-headless,rendernode=/dev/dri/renderD128"
+	qemu-system-x86_64 -name "pear-$NAME" -accel kvm -cpu host -m "${RAM:-6144}" -smp "${CPUS:-4}" -machine q35 $GPUARGS \
 		-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file="$W/vars.fd" \
 		-drive if=none,id=u,file="$W/test.qcow2",format=qcow2 -device ich9-ahci,id=ahci -device ide-hd,drive=u,bus=ahci.0,bootindex=1 \
 		-drive if=none,id=c,file="$CACHE",format=raw,readonly=on -device virtio-blk-pci,drive=c \
