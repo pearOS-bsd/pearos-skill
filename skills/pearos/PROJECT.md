@@ -45,6 +45,7 @@ daemons (d): launchd, notifyd, wsbridge (Mac client lib <-> WindowServer), lsd (
 | `research` | decompile dumps, notes, probes, lab, legacy workflows |
 | `pearos-skill` | THIS skill |
 | `glyphs` | **GPL-3.0** (owner decision 2026-12-04, like metal2vulkan): our own symbol glyph catalogue `CoreGlyphs.car`, generated from the vector shapes of Mayonnaise (GPL-3.0) + own drawings; the image ships only the generated data (default since 2026-12-05; `GLYPHS=apple` opts out); also the artwork repo: own pictures as icns (`gen_icons.py`), never linked into a BSD repo |
+| `pear-metal-reims` | **GPL-2.0-or-later**: Metal helper on the reims-vgpu paravirtual GPU (VMs only), behind `PearMetalDriver`'s socket; reims code in `upstream/`; never copied into BSD repos |
 **Planned libraries for a cache of our own** (each has `upstream/` sources from other projects + PROVENANCE.md; mostly empty of our code): `libsystem libdispatch libobjc libcxx libxpc CoreFoundation Foundation CoreGraphics CoreText ImageIO UIFoundation IconServices CoreServices Security SystemConfiguration CFNetwork HIToolbox PrivateFrameworks swift-runtime thirdparty`
 **Mac frameworks added 2027-01-01** (partial, not in the image; Apple's are used from the user's Mac): `CoreVideo` (own code, 342 of 1276 names), `PreferencePanes` (own code, `NSPreferencePane`), `CoreData` (Cocotron import, 47 of 706 names, not usable). OpenDirectory.framework lives in `Security/opendirectory`.
 **Private**: `hostlib` (host library for third-party Mach-O frameworks; never named in public files).
