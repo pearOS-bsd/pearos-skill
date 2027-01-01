@@ -3,7 +3,7 @@
 #   sh testvm.sh start NAME PORT     overlay ~/.pear/work/NAME/vm/test.qcow2 (kept if it exists), boot, wait for ssh
 #   sh testvm.sh ssh PORT 'CMD'      root shell command
 #   sh testvm.sh stop NAME PORT      power off
-# Variables: BASE (the image), CACHE (the Mac cache disk), SMBIOS (wsbsd-ci: alex signs in by itself; wsbsd-gl: login window), RAM (MB), CPUS, GPU (gl: virgl)
+# Variables: BASE (the image), CACHE (the Mac cache disk), SMBIOS (wsbsd-ci: alex signs in by itself; wsbsd-gl: login window), RAM (MB), CPUS, GPU (gl: virgl), QEMUEXTRA (more qemu arguments)
 set -e
 BASE="${BASE:-$HOME/.pear/testimage/pearos-test.qcow2}"
 CACHE="${CACHE:-$HOME/.pear/isotest/cache7.img}"
