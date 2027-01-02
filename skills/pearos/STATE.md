@@ -66,6 +66,12 @@ COREFOUNDATION 2027-01-01 (agent corefoundation4; CoreFoundation main 2e23161, m
 
 RUN LOOP STALL FIXED 2027-01-01 (agent runloop-stall; darwinator main e04b849, docs development/WORKQ.md "Threads that have no request", test tests/c/wqphantom.c): the "open bug" of CFNetwork round 4 below was darwinator: a spare pool thread of the workqueue entered user space without a thread request, libdispatch's pending count (`dgq_pending`) went negative and later requests were never made (timers, blocks, run loop time-outs lost). Verified on dv26 with the desktop restarted: 2000 passes of runloop_stall, none stalled. dv26 still carries the old module (`/boot/modules/darwinator.ko`, the ESP override does not replace it; replace it by patching the rc scripts of a private overlay or kldunload/kldload). The CFNETTEST_POKE workaround of the CFNetwork tests can go with a new image.
 
+## Sandbox, kernel gap 17 (2027-01-02)
+- darwinator runs Apple's compiled profile format (sb_eval.c + sandbox.c); `kern.darwinator.sandbox` 0 off, 1 report (default), 2 enforce.  libsandbox compiles a rules subset of SBPL; launchd asks for mach-lookup; our pboard/securityd profiles deny by default.  docs development/SEATBELT.md.
+- Test VM (enforce): desktop OK, 8 apps start, 0 denials -- weak: almost only pboard and securityd are restricted.
+- Open: Apple's .sb files (import, Scheme) do not compile -> unrestricted; secinitd's blob is not evaluated; enforce is not the default.
+- Seen: a test image older than CoreFoundation 123bcc9 with no Sandbox/Profiles crashes its desktop programs on current darwinator.
+
 ## Kernel gaps 7, 11-14, 18-21 (2027-01-02)
 Done on darwinator main: 20, 12, 11 (utun), 14, 13, 21 (routines on oneself). Not done: 18 coalitions, 19 logging, 7 HID/USB. What is left of each:
 docs/development/KERNEL-GAPS.md. Images get them with the next base release (DARWINATOR_COMMIT).
